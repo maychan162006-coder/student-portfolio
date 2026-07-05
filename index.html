@@ -2,491 +2,1055 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Student Portfolio</title>
+    <title>Student Portfolio | Software Engineering Project</title>
 
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 
-</head>
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+    <!-- Favicon -->
+    <link rel="icon" href="images/logo.png">
+</head>
 
 <body>
 
+    <!--==============================
+        LOADING SCREEN
+    ===============================-->
 
-<!-- Navigation Bar -->
+    <div class="loader">
+        <span></span>
+    </div>
 
-<nav>
+    <!--==============================
+        SCROLL PROGRESS BAR
+    ===============================-->
 
-    <h2>Our Portfolio</h2>
+    <div class="progress-bar"></div>
 
+    <!--==============================
+        ANIMATED BACKGROUND
+    ===============================-->
 
-    <ul>
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
 
-        <li><a href="#home">Home</a></li>
+    <div class="dot" style="left:10%; animation-delay:0s;"></div>
+    <div class="dot" style="left:30%; animation-delay:2s;"></div>
+    <div class="dot" style="left:50%; animation-delay:4s;"></div>
+    <div class="dot" style="left:70%; animation-delay:6s;"></div>
+    <div class="dot" style="left:90%; animation-delay:8s;"></div>
 
-        <li><a href="#about">About</a></li>
+    <!--==============================
+        HEADER
+    ===============================-->
 
-        <li><a href="#skills">Skills</a></li>
+    <header>
 
-        <li><a href="#education">Education</a></li>
+        <a href="#" class="logo">
+            Student<span>Portfolio</span>
+        </a>
 
-        <li><a href="#project">Project</a></li>
+        <nav>
 
-        <li><a href="#contact">Contact</a></li>
+            <ul>
 
-    </ul>
+                <li><a href="#home">Home</a></li>
 
+                <li><a href="#about">About</a></li>
 
-</nav>
+                <li><a href="#skills">Skills</a></li>
 
+                <li><a href="#education">Education</a></li>
 
+                <li><a href="#projects">Projects</a></li>
 
+                <li><a href="#contact">Contact</a></li>
 
+                <!-- Dark / Light Mode -->
+                <li>
+                    <a href="#" id="themeToggle">
+                        <i class="fa-solid fa-moon"></i>
+                    </a>
+                </li>
 
-<!-- Home Section -->
+            </ul>
 
-<section id="home">
+        </nav>
 
+    </header>
 
-    <h1>
-        Welcome to Our Student Portfolio
+    <!--==============================
+        HOME SECTION
+    ===============================-->
+
+    <section id="home">
+
+        <!-- Profile Image -->
+
+        <div class="profile">
+
+            <img src="images/profile.jpg" alt="Student Portfolio">
+
+        </div>
+
+        <!-- Hero Text -->
+
+        <h1>
+            Welcome To
+            <span>Student Portfolio</span>
+        </h1>
+
+        <h2 class="glow">
+            Software Engineering Group Project
+        </h2>
+
+        <p>
+
+            We are three Computer Science students from
+            <strong>University of Management and Technology (UNIMY)</strong>.
+            This portfolio website showcases our personal profiles,
+            technical skills, educational background,
+            software engineering assignments,
+            and mini projects using modern web technologies.
+
+        </p>
+
+        <!-- Hero Buttons -->
+
+        <div>
+
+            <a href="#about" class="hero-btn">
+                Explore Portfolio
+            </a>
+
+            <a href="#projects" class="hero-btn2">
+                View Projects
+            </a>
+
+        </div>
+
+        <!-- Social Icons -->
+
+        <div class="home-social">
+
+            <a href="#">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+
+            <a href="#">
+                <i class="fab fa-github"></i>
+            </a>
+
+            <a href="#">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <a href="#">
+                <i class="fas fa-envelope"></i>
+            </a>
+
+        </div>
+
+        <!-- Scroll Down -->
+
+        <div class="scroll-down">
+
+            <i class="fa-solid fa-computer-mouse"></i>
+
+            <br><br>
+
+            Scroll Down
+
+        </div>
+
+        <!-- Wave -->
+
+        <div class="wave">
+
+            <svg xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 1440 320">
+
+                <path class="shape-fill"
+                    d="M0,160L60,154.7C120,149,240,139,360,149.3C480,160,600,192,720,202.7C840,213,960,203,1080,170.7C1200,139,1320,85,1380,58.7L1440,32L1440,320L0,320Z">
+
+                </path>
+
+            </svg>
+
+        </div>
+
+    </section>
+<section id="about" class="reveal">
+
+    <h1 class="section-title">
+        About <span>Us</span>
     </h1>
 
+    <div class="member-container">
 
-    <p>
-        We are three Computer Science students.
-        This website introduces our team,
-        skills, education and project experience.
-    </p>
+        <!--==============================
+            MEMBER 1
+        ==============================-->
 
+        <div class="member-card neon-border">
 
-    <button onclick="welcomeMessage()">
-        Click Here
-    </button>
+            <div class="shine"></div>
 
+            <div class="member-img">
+                <img src="images/member1.jpg" alt="Member 1">
+            </div>
+
+            <h2>May Chan Myae</h2>
+
+            <h4>Computer Science Student</h4>
+
+            <p>
+                Passionate Computer Science student with strong interest
+                in modern web development. Experienced in creating
+                responsive user interfaces using HTML, CSS and JavaScript.
+                Enjoy learning new technologies and building beautiful,
+                user-friendly websites.
+            </p>
+
+            <div class="skill-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Git</span>
+                <span>GitHub</span>
+            </div>
+
+            <a href="#contact" class="member-btn">
+                Contact Me
+            </a>
+
+        </div>
+
+        <!--==============================
+            MEMBER 2
+        ==============================-->
+
+        <div class="member-card neon-border">
+
+            <div class="shine"></div>
+
+            <div class="member-img">
+                <img src="images/member2.jpg" alt="Member 2">
+            </div>
+
+            <h2>Swan Yee Htoo</h2>
+
+            <h4>Computer Science Student</h4>
+
+            <p>
+                Creative student who enjoys designing modern user
+                interfaces and improving user experience. Skilled in
+                responsive layouts, design principles and teamwork
+                for software engineering projects.
+            </p>
+
+            <div class="skill-tags">
+                <span>Figma</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>UI Design</span>
+                <span>Responsive</span>
+            </div>
+
+            <a href="#contact" class="member-btn">
+                Contact Me
+            </a>
+
+        </div>
+
+        <!--==============================
+            MEMBER 3
+        ==============================-->
+
+        <div class="member-card neon-border">
+
+            <div class="shine"></div>
+
+            <div class="member-img">
+                <img src="images/member3.jpg" alt="Member 3">
+            </div>
+
+            <h2>Zay Yar Phyo</h2>
+
+            <h4>Computer Science Student</h4>
+
+            <p>
+                Interested in software engineering, programming and
+                database development. Enjoy solving real-world problems,
+                writing clean code and collaborating in team projects.
+            </p>
+
+            <div class="skill-tags">
+                <span>C++</span>
+                <span>Database</span>
+                <span>Git</span>
+                <span>GitHub</span>
+                <span>Problem Solving</span>
+            </div>
+
+            <a href="#contact" class="member-btn">
+                Contact Me
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<section id="skills" class="reveal">
+
+    <h1 class="section-title">
+        My <span>Skills</span>
+    </h1>
+
+    <div class="skills-container">
+
+        <!--==============================
+            MEMBER 1 SKILLS
+        ==============================-->
+
+        <div class="skill-card neon-border">
+
+            <div class="skill-icon">
+                <i class="fa-solid fa-code"></i>
+            </div>
+
+            <h2>May Chan Myae</h2>
+
+            <div class="skill-title">
+                <h3>HTML</h3>
+                <span>65%</span>
+            </div>
+            <div class="progress">
+                <span class="html"></span>
+            </div>
+
+            <div class="skill-title">
+                <h3>CSS</h3>
+                <span>72%</span>
+            </div>
+            <div class="progress">
+                <span class="css"></span>
+            </div>
+
+            <div class="skill-title">
+                <h3>JavaScript</h3>
+                <span>88%</span>
+            </div>
+            <div class="progress">
+                <span class="javascript"></span>
+            </div>
+
+            <div class="skill-list">
+                <span>Responsive Design</span>
+                <span>Flexbox</span>
+                <span>Grid</span>
+                <span>Animation</span>
+                <span>Bootstrap</span>
+            </div>
+
+        </div>
+
+        <!--==============================
+            MEMBER 2 SKILLS
+        ==============================-->
+
+        <div class="skill-card neon-border">
+
+            <div class="skill-icon">
+                <i class="fa-solid fa-palette"></i>
+            </div>
+
+            <h2>Your Friend Name</h2>
+
+            <div class="skill-title">
+                <h3>Figma</h3>
+                <span>90%</span>
+            </div>
+            <div class="progress">
+                <span class="cpp"></span>
+            </div>
+
+            <div class="skill-title">
+                <h3>HTML</h3>
+                <span>85%</span>
+            </div>
+            <div class="progress">
+                <span class="git"></span>
+            </div>
+
+            <div class="skill-title">
+                <h3>CSS</h3>
+                <span>85%</span>
+            </div>
+            <div class="progress">
+                <span class="github"></span>
+            </div>
+
+            <div class="skill-list">
+                <span>UI Design</span>
+                <span>Responsive</span>
+                <span>Wireframe</span>
+                <span>Prototype</span>
+                <span>Teamwork</span>
+            </div>
+
+        </div>
+
+        <!--==============================
+            MEMBER 3 SKILLS
+        ==============================-->
+
+        <div class="skill-card neon-border">
+
+            <div class="skill-icon">
+                <i class="fa-solid fa-laptop-code"></i>
+            </div>
+
+            <h2>Your Friend Name</h2>
+
+            <div class="skill-title">
+                <h3>C++</h3>
+                <span>90%</span>
+            </div>
+            <div class="progress">
+                <span class="cpp"></span>
+            </div>
+
+            <div class="skill-title">
+                <h3>Git</h3>
+                <span>85%</span>
+            </div>
+            <div class="progress">
+                <span class="git"></span>
+            </div>
+
+            <div class="skill-title">
+                <h3>GitHub</h3>
+                <span>87%</span>
+            </div>
+            <div class="progress">
+                <span class="github"></span>
+            </div>
+
+            <div class="skill-list">
+                <span>Database</span>
+                <span>Problem Solving</span>
+                <span>Algorithms</span>
+                <span>OOP</span>
+                <span>Software Engineering</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+[7/3/2026 1:17 PM] May Chan Myae: <section id="education" class="reveal">
+
+    <h1 class="section-title">
+        My <span>Education</span>
+    </h1>
+
+    <div class="timeline">
+
+        <!--==============================
+            MEMBER 1 EDUCATION
+        ==============================-->
+
+        <div class="timeline-item">
+
+            <div class="education-card neon-border">
+
+                <span class="education-year">
+                    2023 - Present
+                </span>
+
+                <h3>May Chan Myae</h3>
+
+                <h4>
+                    Bachelor of Computer Science
+                </h4>
+
+                <p>
+                    Currently studying Computer Science at
+                    University of Management and Technology (UNIMY)
+                    with focus on programming, web development,
+                    software engineering and database systems.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!--==============================
+            MEMBER 2 EDUCATION
+        ==============================-->
+
+        <div class="timeline-item">
+
+            <div class="education-card neon-border">
+
+                <span class="education-year">
+                    2023 - Present
+                </span>
+
+                <h3>Your Friend Name</h3>
+
+                <h4>
+                    Bachelor of Computer Science
+                </h4>
+
+                <p>
+                    Studying Computer Science and interested in
+                    UI/UX Design, responsive web design,
+                    teamwork and software engineering projects.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!--==============================
+            MEMBER 3 EDUCATION
+        ==============================-->
+
+        <div class="timeline-item">
+
+            <div class="education-card neon-border">
+
+                <span class="education-year">
+                    2023 - Present
+                </span>
+
+                <h3>Your Friend Name</h3>
+
+                <h4>
+                    Bachelor of Computer Science
+                </h4>
+
+                <p>
+                    Learning programming, database systems,
+                    backend development and software engineering
+                    to become a professional full-stack developer.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+        <!--=========================
+            PROJECT 1
+        ==========================-->
+
+        <div class="project-card neon-border">
+
+            <div class="project-overlay">
+                <h2>Portfolio</h2>
+            </div>
+
+            <div class="project-img">
+                <img src="images/project1.jpg" alt="Student Portfolio">
+            </div>
+
+            <div class="project-content">
+
+                <h3>Student Portfolio Website</h3>
+
+                <p>
+                    A responsive portfolio website developed for the
+                    Software Engineering course using HTML, CSS and
+                    GitHub collaboration.
+                </p>
+
+                <div class="project-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>Responsive</span>
+                    <span>GitHub</span>
+                </div>
+
+                <div class="project-buttons">
+
+                    <a href="#" class="project-btn">
+                        Live Demo
+                    </a>
+
+                    <a href="#" class="project-btn github-btn">
+                        GitHub
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!--=========================
+            PROJECT 2
+        ==========================-->
+
+        <div class="project-card neon-border">
+
+            <div class="project-overlay">
+                <h2>C++</h2>
+            </div>
+
+            <div class="project-img">
+                <img src="images/project2.jpg" alt="C++ Project">
+            </div>
+
+            <div class="project-content">
+
+                <h3>C++ Programming Assignment</h3>
+
+                <p>
+                    Collection of C++ programming exercises including
+                    arrays, functions, pointers, files and object-oriented
+                    programming concepts.
+                </p>
+
+                <div class="project-tags">
+                    <span>C++</span>
+                    <span>OOP</span>
+                    <span>Algorithms</span>
+                    <span>Programming</span>
+                </div>
+
+                <div class="project-buttons">
+
+                    <a href="#" class="project-btn">
+                        Details
+                    </a>
+
+                    <a href="#" class="project-btn github-btn">
+                        GitHub
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!--=========================
+            PROJECT 3
+        ==========================-->
+
+        <div class="project-card neon-border">
+
+            <div class="project-overlay">
+                <h2>UI Design</h2>
+            </div>
+
+            <div class="project-img">
+                <img src="images/project3.jpg" alt="UI Design">
+            </div>
+
+            <div class="project-content">
+
+                <h3>Modern UI Design</h3>
+
+                <p>
+                    Premium responsive user interface with glassmorphism,
+                    hover effects, gradient colors and smooth animations.
+                </p>
+
+                <div class="project-tags">
+                    <span>UI/UX</span>
+                    <span>CSS</span>
+                    <span>Animation</span>
+                    <span>Responsive</span>
+                </div>
+
+                <div class="project-buttons">
+
+                    <a href="#" class="project-btn">
+                        Preview
+                    </a>
+
+                    <a href="#" class="project-btn github-btn">
+                        GitHub
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </section>
 
+<!--=====================================
+            CONTACT SECTION
+======================================-->
 
+<section id="contact" class="reveal">
 
+    <h1 class="section-title">
+        Contact <span>Me</span>
+    </h1>
 
+    <div class="contact-container">
 
-<!-- About Section -->
+        <!-- Contact Information -->
 
+        <div class="contact-info glass">
 
-<section id="about">
+            <h2>Get In Touch</h2>
 
+            <p>
+                Feel free to contact us for collaboration, software
+                engineering projects or web development opportunities.
+            </p>
 
-<h2>
-    About Our Team
-</h2>
+            <div class="contact-item">
+                <i class="fas fa-user"></i>
+                <span>May Chan Myae</span>
+            </div>
 
+            <br>
 
-<div class="members">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>your@email.com</span>
+            </div>
 
+            <br>
 
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+95 9 xxx xxx xxx</span>
+            </div>
 
-<div class="member-card">
+            <br>
 
+            <div class="contact-item">
+                <i class="fas fa-location-dot"></i>
+                <span>Yangon, Myanmar</span>
+            </div>
 
-    <h3>
-        Member 1
-    </h3>
+        </div>
 
+        <!-- Contact Form -->
 
-    <p>
-        Name: May Chan Myae
-    </p>
+        <div class="contact-form glass">
 
+            <form>
 
-    <p>
-        Role: Frontend Developer
-    </p>
+                <input
+                    type="text"
+                    placeholder="Your Name"
+                    required>
 
+                <br><br>
 
-    <p>
-        Responsible for HTML,
-        CSS design and website layout.
-    </p>
+                <input
+                    type="email"
+                    placeholder="Your Email"
+                    required>
 
+                <br><br>
 
-</div>
+                <input
+                    type="text"
+                    placeholder="Subject"
+                    required>
 
+                <br><br>
 
+                <textarea
+                    rows="6"
+                    placeholder="Your Message"
+                    required></textarea>
 
+                <br><br>
 
+                <button
+                    type="submit"
+                    class="hero-btn">
 
-<div class="member-card">
+                    Send Message
 
+                </button>
 
-    <h3>
-        Member 2
-    </h3>
+            </form>
 
+        </div>
 
-    <p>
-        Name: Member Two
-    </p>
-
-
-    <p>
-        Role: Programmer
-    </p>
-
-
-    <p>
-        Responsible for coding,
-        logic design and testing.
-    </p>
-
-
-</div>
-
-
-
-
-
-
-<div class="member-card">
-
-
-    <h3>
-        Member 3
-    </h3>
-
-
-    <p>
-        Name: Member Three
-    </p>
-
-
-    <p>
-        Role: Documentation Manager
-    </p>
-
-
-    <p>
-        Responsible for report,
-        documentation and presentation.
-    </p>
-
-
-</div>
-
-
-
-</div>
-
+    </div>
 
 </section>
 
-
-
-
-
-
-
-
-<!-- Skills Section -->
-
-
-<section id="skills">
-
-
-<h2>
-    Our Skills
-</h2>
-
-
-<div class="skill-box">
-
-
-<ul>
-
-<li>
-    HTML
-</li>
-
-
-<li>
-    CSS
-</li>
-
-
-<li>
-    JavaScript
-</li>
-
-
-<li>
-    C++ Programming
-</li>
-
-
-<li>
-    Java Programming
-</li>
-
-
-<li>
-    Git & GitHub
-</li>
-
-
-<li>
-    Database Management
-</li>
-
-
-</ul>
-
-
-</div>
-
-
-</section>
-
-
-
-
-
-
-
-
-<!-- Education Section -->
-
-
-<section id="education">
-
-
-<h2>
-    Education
-</h2>
-
-
-
-<p>
-    We are students from Computer Science Department.
-</p>
-
-
-<h3>
-    Studied Subjects
-</h3>
-
-
-<ul>
-
-<li>
-    Software Engineering
-</li>
-
-
-<li>
-    Programming Technique
-</li>
-
-
-<li>
-    Database System
-</li>
-
-
-<li>
-    Web Development
-</li>
-
-
-</ul>
-
-
-
-</section>
-
-
-
-
-
-
-
-
-
-<!-- Project Section -->
-
-
-<section id="project">
-
-
-<h2>
-    Mini Project Showcase
-</h2>
-
-
-
-
-<div class="project-card">
-
-
-<h3>
-    Library Management System
-</h3>
-
-
-
-<p>
-    Technology:
-    C++ Programming
-</p>
-
-
-
-<p>
-    Description:
-    A system that manages books,
-    students and borrowing records.
-</p>
-
-
-
-<h4>
-    Team Contribution
-</h4>
-
-
-<ul>
-
-<li>
-    Program Development
-</li>
-
-
-<li>
-    Database Design
-</li>
-
-
-<li>
-    Testing
-</li>
-
-
-<li>
-    Documentation
-</li>
-
-
-</ul>
-
-
-</div>
-
-
-
-
-
-
-<div class="project-card">
-
-
-<h3>
-    Student Portfolio Website
-</h3>
-
-
-
-<p>
-    Technology:
-    HTML, CSS, JavaScript
-</p>
-
-
-
-<p>
-    Description:
-    A website to introduce our team,
-    skills and academic background.
-</p>
-
-
-
-</div>
-
-
-
-</section>
-
-
-
-
-
-
-
-
-
-
-<!-- Contact Section -->
-
-
-<section id="contact">
-
-
-<h2>
-    Contact Information
-</h2>
-
-
-
-<p>
-    Email:
-    studentportfolio@gmail.com
-</p>
-
-
-
-<p>
-    GitHub:
-    github.com/student-portfolio
-</p>
-
-
-
-<p>
-    Phone:
-    09xxxxxxxxx
-</p>
-
-
-
-</section>
-
-
-
-
-
-
-
-
+<!--=====================================
+    FOOTER STARTS HERE (PART 4B)
+======================================-->
+
+<!--=====================================
+                FOOTER
+======================================-->
 
 <footer>
 
+    <h2>Student Portfolio</h2>
 
-<p>
-    © 2026 Student Portfolio Team
-</p>
+    <p>
+        Thank you for visiting our Student Portfolio Website.
+        This project was developed as a Software Engineering
+        group assignment using HTML, CSS and GitHub.
+    </p>
 
+    <div class="footer-links">
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+
+    </div>
+
+    <div class="footer-copy">
+
+        © 2026 Student Portfolio | All Rights Reserved.
+
+    </div>
 
 </footer>
 
+<!--=====================================
+            BACK TO TOP
+======================================-->
 
+<div id="topBtn">
+    <i class="fa-solid fa-arrow-up"></i>
+</div>
 
+<!--=====================================
+        JAVASCRIPT
+======================================-->
 
+<script>
 
-<script src="script.js"></script>
+//////////////////////////////////////////////////////////
+// LOADING SCREEN
+//////////////////////////////////////////////////////////
 
+window.addEventListener("load",function(){
+
+    document.querySelector(".loader").style.display="none";
+
+});
+
+//////////////////////////////////////////////////////////
+// STICKY NAVBAR
+//////////////////////////////////////////////////////////
+
+window.addEventListener("scroll",function(){
+
+    const header=document.querySelector("header");
+
+    header.classList.toggle("sticky",window.scrollY>50);
+
+});
+
+//////////////////////////////////////////////////////////
+// SCROLL PROGRESS BAR
+//////////////////////////////////////////////////////////
+
+window.addEventListener("scroll",()=>{
+
+    let scrollTop=document.documentElement.scrollTop;
+
+    let scrollHeight=
+    document.documentElement.scrollHeight-
+    document.documentElement.clientHeight;
+
+    let progress=
+    (scrollTop/scrollHeight)*100;
+
+    document.querySelector(".progress-bar").style.width=
+    progress+"%";
+
+});
+
+//////////////////////////////////////////////////////////
+// BACK TO TOP
+//////////////////////////////////////////////////////////
+
+const topBtn=document.getElementById("topBtn");
+
+window.addEventListener("scroll",()=>{
+
+    if(window.scrollY>300){
+
+        topBtn.style.display="flex";
+
+    }
+
+    else{
+
+        topBtn.style.display="none";
+
+    }
+
+});
+
+topBtn.onclick=function(){
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+};
+
+//////////////////////////////////////////////////////////
+// SCROLL REVEAL
+//////////////////////////////////////////////////////////
+
+function reveal(){
+
+    let reveals=document.querySelectorAll(".reveal");
+
+    for(let i=0;i<reveals.length;i++){
+
+        let windowHeight=window.innerHeight;
+
+        let revealTop=
+        reveals[i].getBoundingClientRect().top;
+
+        let revealPoint=120;
+
+        if(revealTop<windowHeight-revealPoint){
+
+            reveals[i].classList.add("active");
+
+        }
+
+    }
+
+}
+
+window.addEventListener("scroll",reveal);
+
+reveal();
+
+//////////////////////////////////////////////////////////
+// DARK / LIGHT MODE
+//////////////////////////////////////////////////////////
+
+const themeBtn=document.getElementById("themeToggle");
+
+themeBtn.onclick=function(e){
+
+    e.preventDefault();
+
+    document.body.classList.toggle("light");
+
+    const icon=themeBtn.querySelector("i");
+
+    if(document.body.classList.contains("light")){
+
+        icon.className="fa-solid fa-sun";
+
+    }
+
+    else{
+
+        icon.className="fa-solid fa-moon";
+
+    }
+
+};
+
+//////////////////////////////////////////////////////////
+// CELEBRATION CONFETTI
+//////////////////////////////////////////////////////////
+
+function celebration(){
+
+    for(let i=0;i<120;i++){
+
+        const confetti=document.createElement("div");
+
+        confetti.className="confetti";
+
+        confetti.style.left=Math.random()*100+"vw";
+
+        confetti.style.animationDuration=
+        3+Math.random()*4+"s";
+
+        confetti.style.background=
+        "hsl("+Math.random()*360+",100%,60%)";
+
+        confetti.style.width=
+        5+Math.random()*8+"px";
+
+        confetti.style.height=
+        confetti.style.width;
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+
+            confetti.remove();
+
+        },7000);
+
+    }
+
+}
+
+//////////////////////////////////////////////////////////
+// CONTACT FORM
+//////////////////////////////////////////////////////////
+
+document.querySelector("form")
+.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    alert("Thank you! Your message has been sent.");
+
+    celebration();
+
+    this.reset();
+
+});
+
+//////////////////////////////////////////////////////////
+// CURRENT YEAR
+//////////////////////////////////////////////////////////
+
+document.querySelector(".footer-copy").innerHTML=
+
+"&copy; "+new Date().getFullYear()+
+" Student Portfolio | All Rights Reserved.";
+
+</script>
 
 </body>
 
