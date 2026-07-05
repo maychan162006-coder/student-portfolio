@@ -1,216 +1,2476 @@
-/* ===== RESET ===== */
+[7/2/2026 7:13 PM] May Chan Myae: /*=========================================
+GOOGLE FONT
+=========================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+
+/*=========================================
+RESET
+=========================================*/
+
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI', sans-serif;
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+html{
+scroll-behavior:smooth;
 }
 
 body{
-    background:#0b1220;
-    color:white;
-    overflow-x:hidden;
+background:#081b29;
+color:#fff;
+overflow-x:hidden;
+position:relative;
 }
 
-/* ===== NAVBAR ===== */
-nav{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 60px;
-    background:rgba(10,15,30,0.8);
-    backdrop-filter:blur(10px);
-    position:sticky;
-    top:0;
-    z-index:1000;
-    border-bottom:1px solid #1f2a44;
+
+/*=========================================
+ANIMATED BACKGROUND
+=========================================*/
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:
+linear-gradient(135deg,#2563eb,#7c3aed,#06b6d4,#1e3a8a);
+
+background-size:400% 400%;
+
+animation:bgAnimation 15s ease infinite;
+
+z-index:-3;
 }
 
-nav h2{
-    color:#38bdf8;
+@keyframes bgAnimation{
+
+0%{
+background-position:0% 50%;
 }
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+
+/*=========================================
+FLOATING CIRCLE
+=========================================*/
+
+.circle{
+
+position:absolute;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(10px);
+
+animation:float 10s infinite ease-in-out;
+
+}
+
+.circle:nth-child(1){
+
+width:220px;
+
+height:220px;
+
+top:5%;
+
+left:-70px;
+
+}
+
+.circle:nth-child(2){
+
+width:170px;
+
+height:170px;
+
+right:-40px;
+
+top:45%;
+
+animation-delay:2s;
+
+}
+
+.circle:nth-child(3){
+
+width:280px;
+
+height:280px;
+
+bottom:-120px;
+
+left:35%;
+
+animation-delay:4s;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-30px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+
+/*=========================================
+NAVBAR
+=========================================*/
+
+header{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+padding:18px 8%;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:rgba(0,0,0,.25);
+
+backdrop-filter:blur(15px);
+
+z-index:1000;
+
+transition:.5s;
+
+}
+
+header.sticky{
+
+background:#0f172a;
+
+box-shadow:0 5px 25px rgba(0,0,0,.4);
+
+}
+
+
+/*=========================================
+LOGO
+=========================================*/
+
+.logo{
+
+font-size:34px;
+
+font-weight:700;
+
+text-decoration:none;
+
+color:#fff;
+
+letter-spacing:2px;
+
+transition:.4s;
+
+}
+
+.logo span{
+
+color:#38bdf8;
+
+}
+
+.logo:hover{
+
+letter-spacing:5px;
+
+text-shadow:0 0 25px cyan;
+
+}
+
+
+/*=========================================
+NAVIGATION
+=========================================*/
 
 nav ul{
-    display:flex;
-    list-style:none;
-    gap:25px;
+
+display:flex;
+
+list-style:none;
+
+gap:35px;
+
+}
+
+nav ul li{
+
+position:relative;
+
 }
 
 nav ul li a{
-    text-decoration:none;
-    color:#fff;
-    transition:0.3s;
+
+text-decoration:none;
+
+color:white;
+
+font-size:18px;
+
+font-weight:500;
+
+transition:.4s;
+
 }
 
 nav ul li a:hover{
-    color:#38bdf8;
+
+color:#38bdf8;
+
 }
 
-/* ===== HERO SECTION ===== */
+
+/* Underline Animation */
+
+nav ul li a::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+bottom:-8px;
+
+width:0;
+
+height:3px;
+
+background:#38bdf8;
+
+transition:.5s;
+
+border-radius:20px;
+
+}
+
+nav ul li a:hover::after{
+
+width:100%;
+
+}
+
+
+/*=========================================
+HERO SECTION
+=========================================*/
+
 #home{
-    padding:80px 60px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    background:linear-gradient(135deg,#0b1220,#0f1b33);
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+text-align:center;
+
+padding:120px 10%;
+
 }
 
 #home h1{
-    font-size:50px;
-    color:#38bdf8;
+
+font-size:72px;
+
+font-weight:700;
+
+margin-bottom:20px;
+
+animation:fadeDown 1.5s;
+
+}
+
+#home h1 span{
+
+color:#38bdf8;
+
+}
+
+#home h2{
+
+font-size:35px;
+
+color:#facc15;
+
+margin-bottom:25px;
+
+animation:fadeLeft 1.6s;
+
 }
 
 #home p{
-    max-width:500px;
-    margin-top:20px;
-    color:#cbd5e1;
+
+max-width:760px;
+
+font-size:19px;
+
+line-height:1.9;
+
+animation:fadeRight 1.8s;
+
 }
 
-#home button{
-    margin-top:20px;
-    padding:12px 30px;
-    border:none;
-    border-radius:25px;
-    background:linear-gradient(90deg,#06b6d4,#2563eb);
-    color:white;
-    cursor:pointer;
-    transition:0.3s;
+
+/*=========================================
+FADE ANIMATION
+=========================================*/
+
+@keyframes fadeDown{
+
+from{
+
+opacity:0;
+
+transform:translateY(-60px);
+
 }
 
-#home button:hover{
-    transform:scale(1.05);
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
 }
 
-/* ===== SECTIONS ===== */
-section{
-    padding:70px 60px;
 }
 
-/* ===== TITLE ===== */
-h2{
-    text-align:center;
-    font-size:32px;
-    margin-bottom:40px;
-    color:#38bdf8;
+@keyframes fadeLeft{
+
+from{
+
+opacity:0;
+
+transform:translateX(-80px);
+
 }
 
-/* ===== MEMBERS ===== */
-.members{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
+to{
+
+opacity:1;
+
+transform:translateX(0);
+
 }
+
+}
+
+@keyframes fadeRight{
+
+from{
+[7/2/2026 7:13 PM] May Chan Myae: opacity:0;
+
+transform:translateX(80px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateX(0);
+
+}
+
+}
+[7/2/2026 7:13 PM] May Chan Myae: /*=========================================
+HERO BUTTON
+=========================================*/
+
+.hero-btn{
+display:inline-block;
+margin-top:40px;
+padding:16px 45px;
+border-radius:50px;
+background:linear-gradient(45deg,#38bdf8,#2563eb);
+color:#fff;
+text-decoration:none;
+font-size:18px;
+font-weight:600;
+letter-spacing:1px;
+transition:.5s;
+position:relative;
+overflow:hidden;
+box-shadow:0 0 25px rgba(56,189,248,.5);
+}
+
+.hero-btn::before{
+content:"";
+position:absolute;
+width:0;
+height:100%;
+left:0;
+top:0;
+background:rgba(255,255,255,.25);
+transition:.5s;
+}
+
+.hero-btn:hover::before{
+width:100%;
+}
+
+.hero-btn:hover{
+transform:translateY(-8px);
+box-shadow:0 0 35px cyan;
+}
+
+
+/*=========================================
+SECOND BUTTON
+=========================================*/
+
+.hero-btn2{
+display:inline-block;
+margin-left:20px;
+padding:16px 45px;
+border:2px solid #38bdf8;
+border-radius:50px;
+color:#38bdf8;
+text-decoration:none;
+transition:.5s;
+font-weight:600;
+}
+
+.hero-btn2:hover{
+background:#38bdf8;
+color:#fff;
+box-shadow:0 0 30px #38bdf8;
+}
+
+
+/*=========================================
+PROFILE IMAGE
+=========================================*/
+
+.profile{
+width:280px;
+height:280px;
+border-radius:50%;
+overflow:hidden;
+margin-bottom:40px;
+border:6px solid rgba(255,255,255,.25);
+animation:floating 4s infinite;
+transition:.5s;
+box-shadow:0 0 30px rgba(56,189,248,.4);
+}
+
+.profile img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.profile:hover{
+transform:scale(1.08);
+box-shadow:0 0 45px cyan;
+}
+
+
+/*=========================================
+HERO ICONS
+=========================================*/
+
+.home-social{
+margin-top:40px;
+}
+
+.home-social a{
+display:inline-flex;
+justify-content:center;
+align-items:center;
+width:55px;
+height:55px;
+margin:10px;
+border-radius:50%;
+background:rgba(255,255,255,.08);
+border:2px solid #38bdf8;
+color:#38bdf8;
+text-decoration:none;
+font-size:22px;
+transition:.5s;
+}
+
+.home-social a:hover{
+background:#38bdf8;
+color:#fff;
+transform:translateY(-10px) rotate(360deg);
+box-shadow:0 0 30px cyan;
+}
+
+
+/*=========================================
+GLASS CARD
+=========================================*/
+
+.glass-card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:25px;
+padding:35px;
+transition:.5s;
+}
+
+.glass-card:hover{
+transform:translateY(-12px);
+box-shadow:0 20px 40px rgba(0,0,0,.45);
+}
+
+
+/*=========================================
+WAVE EFFECT
+=========================================*/
+
+.wave{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+overflow:hidden;
+line-height:0;
+}
+
+.wave svg{
+width:100%;
+height:120px;
+}
+
+.wave .shape-fill{
+fill:#081b29;
+}
+
+
+/*=========================================
+TEXT GLOW
+=========================================*/
+
+.glow{
+color:#38bdf8;
+text-shadow:
+0 0 8px cyan,
+0 0 18px cyan,
+0 0 28px cyan;
+}
+
+
+/*=========================================
+FLOATING DOTS
+=========================================*/
+
+.dot{
+position:absolute;
+width:10px;
+height:10px;
+border-radius:50%;
+background:#38bdf8;
+animation:dotFloat 8s linear infinite;
+}
+
+@keyframes dotFloat{
+
+0%{
+transform:translateY(0);
+opacity:0;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-600px);
+opacity:0;
+}
+
+}
+
+
+/*=========================================
+SCROLL DOWN
+=========================================*/
+
+.scroll-down{
+position:absolute;
+bottom:30px;
+left:50%;
+transform:translateX(-50%);
+font-size:15px;
+color:#fff;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+
+0%,100%{
+transform:translate(-50%,0);
+}
+
+50%{
+transform:translate(-50%,-15px);
+}
+
+}
+[7/2/2026 7:13 PM] May Chan Myae: /*=========================================
+HERO IMAGE SHADOW
+=========================================*/
+
+.profile::after{
+content:"";
+position:absolute;
+inset:-10px;
+border-radius:50%;
+border:2px solid rgba(56,189,248,.35);
+animation:spin 8s linear infinite;
+}
+
+@keyframes spin{
+
+from{
+transform:rotate(0deg);
+}
+
+to{
+transform:rotate(360deg);
+}
+
+}
+[7/2/2026 7:14 PM] May Chan Myae: /*=========================================
+ABOUT SECTION
+=========================================*/
+
+#about{
+padding:120px 10%;
+position:relative;
+}
+
+.section-title{
+text-align:center;
+font-size:50px;
+font-weight:700;
+margin-bottom:70px;
+color:#fff;
+}
+
+.section-title span{
+color:#38bdf8;
+}
+
+/*=========================================
+MEMBER CONTAINER
+=========================================*/
+
+.member-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+}
+
+/*=========================================
+MEMBER CARD
+=========================================*/
 
 .member-card{
-    background:#111a2e;
-    padding:25px;
-    border-radius:20px;
-    text-align:center;
-    border:1px solid #1f2a44;
-    transition:0.3s;
+position:relative;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.12);
+border-radius:25px;
+padding:35px;
+text-align:center;
+overflow:hidden;
+transition:.6s;
 }
 
 .member-card:hover{
-    transform:translateY(-10px);
-    box-shadow:0 0 20px #38bdf8;
+transform:translateY(-18px);
+box-shadow:0 25px 45px rgba(0,0,0,.45);
 }
 
-.member-card img{
-    width:120px;
-    height:120px;
-    border-radius:50%;
-    object-fit:cover;
-    border:3px solid #38bdf8;
-    margin-bottom:15px;
+/*=========================================
+GLOW BORDER
+=========================================*/
+
+.member-card::before{
+content:"";
+position:absolute;
+inset:-2px;
+border-radius:25px;
+background:linear-gradient(
+45deg,
+#38bdf8,
+#2563eb,
+#7c3aed,
+#06b6d4
+);
+z-index:-2;
 }
 
-/* ===== SKILLS ===== */
-.skill-box ul{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:20px;
-    list-style:none;
+.member-card::after{
+content:"";
+position:absolute;
+inset:2px;
+background:#0f172a;
+border-radius:23px;
+z-index:-1;
 }
 
-.skill-box ul li{
-    background:#111a2e;
-    padding:20px;
-    border-radius:15px;
-    text-align:center;
-    border:1px solid #1f2a44;
-    transition:0.3s;
+/*=========================================
+PROFILE IMAGE
+=========================================*/
+
+.member-img{
+width:180px;
+height:180px;
+margin:auto;
+border-radius:50%;
+overflow:hidden;
+border:5px solid #38bdf8;
+transition:.6s;
 }
 
-.skill-box ul li:hover{
-    transform:scale(1.05);
-    border-color:#38bdf8;
+.member-img img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.6s;
 }
 
-/* ===== EDUCATION ===== */
+.member-card:hover .member-img{
+transform:scale(1.08);
+box-shadow:0 0 35px cyan;
+}
+
+.member-card:hover .member-img img{
+transform:scale(1.15);
+}
+
+/*=========================================
+MEMBER NAME
+=========================================*/
+
+.member-card h2{
+margin-top:25px;
+font-size:30px;
+color:white;
+}
+
+.member-card h4{
+color:#38bdf8;
+margin:12px 0;
+font-size:18px;
+font-weight:500;
+}
+
+/*=========================================
+ABOUT TEXT
+=========================================*/
+
+.member-card p{
+line-height:1.8;
+color:#d1d5db;
+margin-top:15px;
+}
+
+/*=========================================
+SKILL TAGS
+=========================================*/
+
+.skill-tags{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+margin-top:25px;
+}
+
+.skill-tags span{
+padding:8px 18px;
+border-radius:30px;
+background:#1e293b;
+color:#38bdf8;
+font-size:14px;
+transition:.4s;
+}
+
+.skill-tags span:hover{
+background:#38bdf8;
+color:#fff;
+transform:translateY(-5px);
+}
+
+/*=========================================
+MEMBER BUTTON
+=========================================*/
+
+.member-btn{
+display:inline-block;
+margin-top:28px;
+padding:12px 28px;
+border-radius:40px;
+background:#38bdf8;
+color:#fff;
+text-decoration:none;
+transition:.5s;
+}
+
+.member-btn:hover{
+background:#2563eb;
+transform:scale(1.05);
+box-shadow:0 0 25px #38bdf8;
+}
+
+/*=========================================
+CARD FLOAT ANIMATION
+=========================================*/
+
+.member-card{
+animation:cardFloat 5s ease-in-out infinite;
+}
+
+.member-card:nth-child(2){
+animation-delay:1s;
+}
+
+.member-card:nth-child(3){
+animation-delay:2s;
+}
+
+@keyframes cardFloat{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-12px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+/*=========================================
+BACKGROUND GLOW
+=========================================*/
+
+.member-card:hover{
+background:rgba(56,189,248,.08);
+}
+[7/2/2026 7:14 PM] May Chan Myae: /*=========================================
+SHINE EFFECT
+=========================================*/
+
+.member-card .shine{
+position:absolute;
+top:-120%;
+left:-120%;
+width:220%;
+height:220%;
+background:linear-gradient(
+transparent,
+rgba(255,255,255,.25),
+transparent
+);
+transform:rotate(35deg);
+transition:1s;
+}
+
+.member-card:hover .shine{
+top:100%;
+left:100%;
+}
+[7/2/2026 7:14 PM] May Chan Myae: /*=========================================
+SKILLS SECTION
+=========================================*/
+
+#skills{
+padding:120px 10%;
+background:#081b29;
+}
+
+.skills-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(450px,1fr));
+gap:40px;
+}
+
+/*=========================================
+SKILL CARD
+=========================================*/
+
+.skill-card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.12);
+border-radius:25px;
+padding:35px;
+transition:.5s;
+}
+
+.skill-card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 40px rgba(0,0,0,.45);
+}
+
+/*=========================================
+SKILL TITLE
+=========================================*/
+
+.skill-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:12px;
+}
+
+.skill-title h3{
+font-size:20px;
+color:#fff;
+}
+
+.skill-title span{
+color:#38bdf8;
+font-weight:bold;
+}
+
+/*=========================================
+PROGRESS BAR
+=========================================*/
+
+.progress{
+width:100%;
+height:14px;
+background:#1e293b;
+border-radius:30px;
+overflow:hidden;
+margin-bottom:25px;
+}
+
+.progress span{
+display:block;
+height:100%;
+border-radius:30px;
+background:linear-gradient(90deg,#38bdf8,#7c3aed);
+animation:fillBar 3s ease forwards;
+}
+
+@keyframes fillBar{
+
+from{
+width:0;
+}
+
+to{
+width:100%;
+}
+
+}
+
+/*=========================================
+INDIVIDUAL SKILL WIDTH
+=========================================*/
+
+.html{
+width:95%;
+}
+
+.css{
+width:92%;
+}
+
+.javascript{
+width:88%;
+}
+
+.cpp{
+width:90%;
+}
+
+.git{
+width:85%;
+}
+
+.github{
+width:87%;
+}
+
+/*=========================================
+SKILL ICON
+=========================================*/
+
+.skill-icon{
+font-size:45px;
+color:#38bdf8;
+margin-bottom:20px;
+text-align:center;
+transition:.5s;
+}
+
+.skill-card:hover .skill-icon{
+transform:rotate(360deg);
+color:#facc15;
+}
+
+/*=========================================
+SKILL TAGS
+=========================================*/
+
+.skill-list{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+margin-top:25px;
+}
+
+.skill-list span{
+padding:10px 18px;
+background:#1e293b;
+border-radius:30px;
+color:#38bdf8;
+transition:.4s;
+}
+
+.skill-list span:hover{
+background:#38bdf8;
+color:white;
+transform:translateY(-5px);
+}
+
+/*=========================================
+SKILL CARD GLOW
+=========================================*/
+
+.skill-card::before{
+content:"";
+position:absolute;
+inset:-2px;
+border-radius:25px;
+background:linear-gradient(
+45deg,
+#38bdf8,
+#2563eb,
+#7c3aed,
+#38bdf8
+);
+z-index:-2;
+}
+
+.skill-card::after{
+content:"";
+position:absolute;
+inset:2px;
+background:#0f172a;
+border-radius:23px;
+z-index:-1;
+}
+[7/2/2026 7:14 PM] May Chan Myae: /*=========================================
+EDUCATION SECTION
+=========================================*/
+
 #education{
-    display:flex;
-    gap:40px;
-    align-items:center;
+padding:120px 10%;
+position:relative;
+background:#0b1120;
 }
 
-#education img{
-    width:400px;
-    border-radius:20px;
-    box-shadow:0 0 20px rgba(56,189,248,0.3);
+/*=========================================
+TIMELINE
+=========================================*/
+
+.timeline{
+position:relative;
+max-width:1000px;
+margin:auto;
 }
 
-#education ul li{
-    margin:10px 0;
-    color:#cbd5e1;
+.timeline::before{
+content:"";
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+width:5px;
+height:100%;
+background:linear-gradient(
+#38bdf8,
+#7c3aed,
+#38bdf8
+);
+border-radius:20px;
 }
 
-/* ===== PROJECT ===== */
+/*=========================================
+TIMELINE ITEM
+=========================================*/
+
+.timeline-item{
+position:relative;
+width:50%;
+padding:20px 40px;
+}
+
+.timeline-item:nth-child(odd){
+left:0;
+}
+
+.timeline-item:nth-child(even){
+left:50%;
+}
+
+/*=========================================
+TIMELINE DOT
+=========================================*/
+
+.timeline-item::before{
+content:"";
+position:absolute;
+width:22px;
+height:22px;
+background:#38bdf8;
+border-radius:50%;
+top:40px;
+right:-13px;
+box-shadow:0 0 20px cyan;
+}
+
+.timeline-item:nth-child(even)::before{
+left:-10px;
+}
+
+/*=========================================
+EDUCATION CARD
+=========================================*/
+
+.education-card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:20px;
+padding:30px;
+transition:.5s;
+}
+
+.education-card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 40px rgba(0,0,0,.45);
+}
+
+/*=========================================
+YEAR
+=========================================*/
+
+.education-year{
+display:inline-block;
+padding:8px 20px;
+border-radius:30px;
+background:#38bdf8;
+color:white;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+/*=========================================
+TITLE
+=========================================*/
+
+.education-card h3{
+font-size:25px;
+color:white;
+margin-bottom:10px;
+}
+
+.education-card h4{
+color:#38bdf8;
+margin-bottom:12px;
+}
+
+.education-card p{
+line-height:1.8;
+color:#d1d5db;
+}
+
+/*=========================================
+CARD BORDER GLOW
+=========================================*/
+
+.education-card::before{
+content:"";
+position:absolute;
+inset:-2px;
+border-radius:20px;
+background:linear-gradient(
+45deg,
+#38bdf8,
+#7c3aed,
+#2563eb
+);
+z-index:-2;
+}
+
+.education-card::after{
+content:"";
+position:absolute;
+inset:2px;
+background:#111827;
+border-radius:18px;
+z-index:-1;
+}
+
+/*=========================================
+HOVER EFFECT
+=========================================*/
+
+.education-card:hover h3{
+color:#38bdf8;
+}
+
+.education-card:hover .education-year{
+background:#7c3aed;
+}
+
+/*=========================================
+RESPONSIVE
+=========================================*/
+
+@media(max-width:900px){
+
+.timeline::before{
+left:25px;
+}
+
+.timeline-item{
+width:100%;
+left:0;
+padding-left:70px;
+padding-right:20px;
+}
+
+.timeline-item:nth-child(even){
+left:0;
+}
+
+.timeline-item::before{
+left:15px;
+}
+
+}
+[7/2/2026 7:14 PM] May Chan Myae: /*=========================================
+PROJECT SECTION
+=========================================*/
+
+#projects{
+padding:120px 10%;
+background:#081b29;
+position:relative;
+}
+
+/*=========================================
+PROJECT GRID
+=========================================*/
+
+.project-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+gap:35px;
+}
+
+/*=========================================
+PROJECT CARD
+=========================================*/
+
 .project-card{
-    background:#111a2e;
-    padding:25px;
-    border-radius:20px;
-    margin-bottom:20px;
-    border:1px solid #1f2a44;
-    transition:0.3s;
+position:relative;
+overflow:hidden;
+border-radius:25px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.15);
+transition:.5s;
 }
 
 .project-card:hover{
-    transform:translateY(-10px);
-    box-shadow:0 0 20px #2563eb;
+transform:translateY(-15px);
+box-shadow:0 20px 45px rgba(0,0,0,.45);
 }
 
-/* ===== CONTACT ===== */
-#contact p{
-    background:#111a2e;
-    padding:15px;
-    border-radius:10px;
-    margin:10px 0;
-    border:1px solid #1f2a44;
+/*=========================================
+PROJECT IMAGE
+=========================================*/
+
+.project-img{
+width:100%;
+height:230px;
+overflow:hidden;
 }
 
-/* ===== FOOTER ===== */
+.project-img img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.7s;
+}
+
+.project-card:hover img{
+transform:scale(1.15);
+}
+
+/*=========================================
+PROJECT CONTENT
+=========================================*/
+
+.project-content{
+padding:25px;
+}
+
+.project-content h3{
+color:#fff;
+font-size:28px;
+margin-bottom:15px;
+}
+
+.project-content p{
+color:#cbd5e1;
+line-height:1.8;
+margin-bottom:20px;
+}
+
+/*=========================================
+TECHNOLOGY TAGS
+=========================================*/
+
+.project-tags{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:20px;
+}
+
+.project-tags span{
+background:#1e293b;
+color:#38bdf8;
+padding:8px 18px;
+border-radius:30px;
+transition:.4s;
+}
+
+.project-tags span:hover{
+background:#38bdf8;
+color:#fff;
+}
+
+/*=========================================
+PROJECT BUTTONS
+=========================================*/
+
+.project-buttons{
+display:flex;
+gap:15px;
+}
+
+.project-btn{
+flex:1;
+text-align:center;
+padding:12px;
+border-radius:40px;
+text-decoration:none;
+color:#fff;
+background:#38bdf8;
+transition:.5s;
+}
+
+.project-btn:hover{
+background:#2563eb;
+transform:translateY(-5px);
+box-shadow:0 0 25px cyan;
+}
+
+.github-btn{
+background:#7c3aed;
+}
+
+.github-btn:hover{
+background:#5b21b6;
+}
+
+/*=========================================
+PROJECT OVERLAY
+=========================================*/
+
+.project-overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.65);
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+transition:.5s;
+}
+
+.project-card:hover .project-overlay{
+opacity:1;
+}
+
+.project-overlay h2{
+color:white;
+font-size:34px;
+letter-spacing:2px;
+}
+
+/*=========================================
+GLOW BORDER
+=========================================*/
+
+.project-card::before{
+content:"";
+position:absolute;
+inset:-2px;
+border-radius:25px;
+background:linear-gradient(
+45deg,
+#38bdf8,
+#7c3aed,
+#2563eb,
+cyan
+);
+z-index:-2;
+}
+
+.project-card::after{
+content:"";
+position:absolute;
+inset:2px;
+border-radius:23px;
+background:#111827;
+z-index:-1;
+}
+
+/*=========================================
+FLOAT ANIMATION
+=========================================*/
+
+.project-card{
+animation:projectFloat 5s ease-in-out infinite;
+}
+
+.project-card:nth-child(2){
+animation-delay:1s;
+}
+
+.project-card:nth-child(3){
+animation-delay:2s;
+}
+
+@keyframes projectFloat{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-10px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+[7/2/2026 7:15 PM] May Chan Myae: /*=========================================
+CONTACT SECTION
+=========================================*/
+
+#contact{
+padding:120px 10%;
+background:#0f172a;
+position:relative;
+}
+
+.contact-container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+}
+
+/*=========================================
+CONTACT INFO
+=========================================*/
+
+.contact-info{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border-radius:25px;
+padding:40px;
+border:1px solid rgba(255,255,255,.15);
+}
+
+.contact-info h2{
+color:#38bdf8;
+margin-bottom:20px;
+}
+
+.contact-info p{
+color:#d1d5db;
+line-height:1.8;
+margin-bottom:20px;
+}
+
+.contact-item{
+display:flex;
+align-items:center;
+gap:18
+[7/2/2026 7:15 PM] May Chan Myae: /*=========================================
+FOOTER
+=========================================*/
+
 footer{
-    text-align:center;
-    padding:20px;
-    background:#0a0f1a;
-    color:#94a3b8;
+background:#020617;
+padding:50px 10%;
+text-align:center;
+position:relative;
+overflow:hidden;
 }
 
-/* ===== RESPONSIVE ===== */
+footer h2{
+font-size:32px;
+color:#38bdf8;
+margin-bottom:15px;
+}
+
+footer p{
+color:#cbd5e1;
+line-height:1.8;
+margin-bottom:25px;
+}
+
+.footer-links{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+}
+
+.footer-links a{
+color:#fff;
+text-decoration:none;
+transition:.4s;
+position:relative;
+}
+
+.footer-links a:hover{
+color:#38bdf8;
+}
+
+.footer-links a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-5px;
+width:0;
+height:2px;
+background:#38bdf8;
+transition:.4s;
+}
+
+.footer-links a:hover::after{
+width:100%;
+}
+
+.footer-copy{
+margin-top:35px;
+color:#94a3b8;
+font-size:15px;
+}
+
+/*=========================================
+BACK TO TOP BUTTON
+=========================================*/
+
+#topBtn{
+
+position:fixed;
+
+right:25px;
+
+bottom:25px;
+
+width:60px;
+
+height:60px;
+
+border-radius:50%;
+
+background:#38bdf8;
+
+color:white;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+cursor:pointer;
+
+font-size:25px;
+
+box-shadow:0 0 25px cyan;
+
+transition:.5s;
+
+z-index:999;
+
+}
+
+#topBtn:hover{
+
+transform:translateY(-10px);
+
+background:#2563eb;
+
+}
+
+/*=========================================
+SCROLL PROGRESS BAR
+=========================================*/
+
+.progress-bar{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+height:5px;
+
+background:linear-gradient(90deg,#38bdf8,#7c3aed);
+
+width:0;
+
+z-index:9999;
+
+}
+
+/*=========================================
+LOADING SCREEN
+=========================================*/
+
+.loader{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:#081b29;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:99999;
+
+}
+
+.loader span{
+
+width:25
+[7/2/2026 7:15 PM] May Chan Myae: /*=========================================
+PREMIUM CARD EFFECT
+=========================================*/
+
+.member-card,
+.skill-card,
+.project-card,
+.education-card,
+.contact-info,
+.contact-form{
+
+transform-style:preserve-3d;
+perspective:1000px;
+
+}
+
+.member-card:hover,
+.skill-card:hover,
+.project-card:hover{
+
+transform:
+rotateX(5deg)
+rotateY(-5deg)
+translateY(-15px);
+
+}
+
+/*=========================================
+SCROLL REVEAL
+=========================================*/
+
+.reveal{
+
+opacity:0;
+transform:translateY(80px);
+transition:1s ease;
+
+}
+
+.reveal.active{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+/*=========================================
+GLASS EFFECT
+=========================================*/
+
+.glass{
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,.2);
+
+box-shadow:0 8px 30px rgba(0,0,0,.3);
+
+}
+
+/*=========================================
+GRADIENT TEXT
+=========================================*/
+
+.gradient-text{
+
+background:linear-gradient(
+90deg,
+#38bdf8,
+#7c3aed,
+cyan
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+/*=========================================
+IMAGE GLOW
+=========================================*/
+
+img{
+
+transition:.6s;
+
+}
+
+img:hover{
+
+filter:brightness(110%);
+
+box-shadow:0 0 30px cyan;
+
+}
+
+/*=========================================
+SECTION TITLE
+=========================================*/
+
+.section-title{
+
+position:relative;
+
+display:inline-block;
+
+padding-bottom:10px;
+
+}
+
+.section-title::after{
+
+content:"";
+
+position:absolute;
+
+bottom:0;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:80px;
+
+height:4px;
+
+background:#38bdf8;
+
+border-radius:20px;
+
+}
+
+/*=========================================
+BUTTON RIPPLE
+=========================================*/
+
+.hero-btn,
+.member-btn,
+.project-btn{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.hero-btn::after,
+.member-btn::after,
+.project-btn::after{
+
+content:"";
+
+position:absolute;
+
+width:0;
+
+height:0;
+
+background:rgba(255,255,255,.4);
+
+border-radius:50%;
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+transition:.6s;
+
+}
+
+.hero-btn:hover::after,
+.member-btn:hover::after,
+.project-btn:hover::after{
+
+width:300px;
+height:300px;
+
+}
+
+/*=========================================
+FLOATING PARTICLES
+=========================================*/
+
+.particle{
+
+position:absolute;
+
+width:8px;
+
+height:8px;
+
+border-radius:50%;
+
+background:cyan;
+
+animation:particleMove 12s linear infinite;
+
+opacity:.4;
+
+}
+
+@keyframes particleMove{
+
+0%{
+/*=========================================================
+FINAL PROFESSIONAL POLISH
+Premium Responsive + Light/Dark Mode + Neon + Celebration
+(Add this at the END of your style.css)
+=========================================================*/
+
+/*==========================
+CSS VARIABLES
+==========================*/
+:root{
+    --bg:#081b29;
+    --bg2:#0f172a;
+    --card:rgba(255,255,255,.08);
+    --text:#ffffff;
+    --text2:#d1d5db;
+    --primary:#38bdf8;
+    --secondary:#7c3aed;
+    --shadow:0 10px 40px rgba(0,0,0,.35);
+}
+
+body.light{
+    --bg:#f8fafc;
+    --bg2:#ffffff;
+    --card:rgba(255,255,255,.95);
+    --text:#111827;
+    --text2:#475569;
+    --primary:#2563eb;
+    --secondary:#7c3aed;
+    --shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:.4s;
+}
+
+section,
+header,
+footer,
+.education-card,
+.skill-card,
+.member-card,
+.project-card,
+.contact-info,
+.contact-form{
+    transition:.4s;
+}
+
+/*==========================
+LIGHT MODE
+==========================*/
+
+body.light header{
+    background:rgba(255,255,255,.85);
+}
+
+body.light .education-card,
+body.light .skill-card,
+body.light .member-card,
+body.light .project-card,
+body.light .contact-info,
+body.light .contact-form{
+    background:var(--card);
+    color:var(--text);
+    box-shadow:var(--shadow);
+}
+
+body.light p,
+body.light li,
+body.light span{
+    color:var(--text2);
+}
+
+/*==========================
+NEON BORDER
+==========================*/
+
+.neon-border{
+    position:relative;
+    overflow:hidden;
+}
+
+.neon-border::before{
+    content:"";
+    position:absolute;
+    inset:-3px;
+    border-radius:inherit;
+    background:linear-gradient(
+        90deg,
+        #00e5ff,
+        #7c3aed,
+        #00ff88,
+        #00e5ff
+    );
+    background-size:400%;
+    animation:neonRotate 6s linear infinite;
+    z-index:-2;
+}
+
+.neon-border::after{
+    content:"";
+    position:absolute;
+    inset:2px;
+    border-radius:inherit;
+    background:var(--bg2);
+    z-index:-1;
+}
+
+@keyframes neonRotate{
+    0%{background-position:0%;}
+    100%{background-position:400%;}
+}
+
+/*==========================
+PREMIUM HOVER
+==========================*/
+
+.member-card,
+.skill-card,
+.project-card,
+.education-card{
+    will-change:transform;
+    transform-style:preserve-3d;
+}
+
+.member-card:hover,
+.skill-card:hover,
+.project-card:hover,
+.education-card:hover{
+    transform:
+    perspective(1200px)
+    rotateX(6deg)
+    rotateY(-6deg)
+    translateY(-15px)
+    scale(1.02);
+
+    box-shadow:
+    0 30px 60px rgba(0,0,0,.45),
+    0 0 30px rgba(56,189,248,.4);
+}
+
+/*==========================
+MAGNETIC BUTTON
+==========================*/
+
+.hero-btn,
+.hero-btn2,
+.member-btn,
+.project-btn{
+
+    transition:
+    transform .35s,
+    box-shadow .35s,
+    letter-spacing .35s;
+
+}
+
+.hero-btn:hover,
+.hero-btn2:hover,
+.member-btn:hover,
+.project-btn:hover{
+
+    transform:
+    translateY(-8px)
+    scale(1.05);
+
+    letter-spacing:1px;
+
+    box-shadow:
+    0 0 35px cyan,
+    0 0 70px rgba(56,189,248,.5);
+
+}
+
+/*==========================
+IMAGE EFFECT
+==========================*/
+
+img{
+
+    image-rendering:auto;
+
+}
+
+img:hover{
+
+    filter:
+    brightness(110%)
+    saturate(120%)
+    contrast(108%);
+
+}
+
+/*==========================
+CELEBRATION
+==========================*/
+
+.confetti{
+
+    position:fixed;
+    top:-10px;
+    width:10px;
+    height:10px;
+    pointer-events:none;
+    animation:confettiFall linear forwards;
+}
+
+@keyframes confettiFall{
+
+0%{
+
+transform:
+translateY(0)
+rotate(0);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:
+translateY(110vh)
+rotate(720deg);
+
+opacity:0;
+
+}
+
+}
+
+/*==========================
+SMOOTH SCROLL
+==========================*/
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+/*==========================
+TEXT SELECTION
+==========================*/
+
+::selection{
+
+background:cyan;
+color:#000;
+
+}
+
+/*==========================
+SCROLLBAR
+==========================*/
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#0f172a;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:linear-gradient(
+#38bdf8,
+#7c3aed
+);
+
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:cyan;
+
+}
+
+/*==========================
+IPHONE FIX
+==========================*/
+
+html{
+
+-webkit-text-size-adjust:100%;
+
+}
+
+input,
+textarea,
+button{
+
+-webkit-appearance:none;
+appearance:none;
+
+border-radius:12px;
+
+}
+
+*{
+
+-webkit-tap-highlight-color:transparent;
+
+}
+
+/*==========================
+SAFE AREA
+==========================*/
+
+body{
+
+padding-left:env(safe-area-inset-left);
+padding-right:env(safe-area-inset-right);
+padding-bottom:env(safe-area-inset-bottom);
+
+}
+
+/*==========================
+TABLET
+==========================*/
+
+@media(max-width:992px){
+
+header{
+
+padding:16px 5%;
+
+}
+
+#home h1{
+
+font-size:52px;
+
+}
+
+#home h2{
+
+font-size:28px;
+
+}
+
+.section-title{
+
+font-size:42px;
+
+}
+
+.contact-container{
+
+grid-template-columns:1fr;
+
+}
+
+.skills-container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/*==========================
+MOBILE
+==========================*/
+
 @media(max-width:768px){
 
+section{
+
+padding:90px 6%;
+
+}
+
 #home{
-    flex-direction:column;
-    text-align:center;
-}
 
-nav{
-    flex-direction:column;
-    gap:10px;
-}
-
-#education{
-    flex-direction:column;
-}
+padding-top:120px;
 
 }
+
+#home h1{
+
+font-size:38px;
+
+}
+
+#home h2{
+
+font-size:22px;
+
+}
+
+#home p{
+
+font-size:16px;
+
+}
+
+.hero-btn,
+.hero-btn2{
+
+display:block;
+width:100%;
+margin:15px 0;
+
+}
+
+.profile{
+
+width:220px;
+height:220px;
+
+}
+
+.member-container,
+.project-container,
+.skills-container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/*==========================
+SMALL PHONE
+==========================*/
+
+@media(max-width:480px){
+
+.logo{
+
+font-size:24px;
+
+}
+
+.section-title{
+
+font-size:30px;
+
+}
+
+.profile{
+
+width:180px;
+height:180px;
+
+}
+
+.home-social a{
+
+width:48px;
+height:48px;
+
+}
+
+.hero-btn,
+.hero-btn2{
+
+padding:14px;
+
+}
+
+}
+
+/*==========================
+REDUCED MOTION
+==========================*/
+
+@media(prefers-reduced-motion:reduce){
+
+*{
+
+animation:none!important;
+transition:none!important;
+scroll-behavior:auto!important;
+
+}
+
+}
+
+/*==========================
+GPU ACCELERATION
+==========================*/
+
+.member-card,
+.skill-card,
+.project-card,
+.education-card,
+.hero-btn,
+.member-btn,
+.project-btn,
+.profile{
+
+transform:translateZ(0);
+backface-visibility:hidden;
+
+}
+
+/*==========================
+FINAL POLISH
+==========================*/
+
+body{
+
+font-smoothing:antialiased;
+-webkit-font-smoothing:antialiased;
+-moz-osx-font-smoothing:grayscale;
+text-rendering:optimizeLegibility;
+
+}
+
+.glass-card,
+.member-card,
+.skill-card,
+.project-card,
+.education-card,
+.contact-info,
+.contact-form{
+
+backdrop-filter:blur(20px);
+box-shadow:0 20px 50px rgba(0,0,0,.35);
+
+}
+
+/*==========================
+END OF STYLE.CSS
+==========================*/
